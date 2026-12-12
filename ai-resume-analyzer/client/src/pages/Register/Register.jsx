@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -41,7 +42,7 @@ const Register = () => {
 
     try {
       setLoading(true);
-      const res = await axios.post('http://localhost:5000/api/auth/register', {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/register`, {
         name,
         email,
         password
@@ -55,7 +56,7 @@ const Register = () => {
           name: res.data.name,
           email: res.data.email
         }));
-        
+
         navigate('/dashboard');
       }
     } catch (err) {
