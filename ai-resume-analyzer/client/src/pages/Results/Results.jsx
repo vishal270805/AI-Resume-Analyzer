@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -17,15 +18,18 @@ const Results = () => {
       try {
         setLoading(true);
         setError('');
-        
+
         const config = {
           headers: {
             Authorization: `Bearer ${token}`
           }
         };
 
-        const res = await axios.get(`http://localhost:5000/api/resumes/${id}`, config);
-        
+        const res = await axios.get(
+          `${import.meta.env.VITE_API_URL}/api/resumes/${id}`,
+          config
+        );
+
         if (res.data.success) {
           setResume(res.data.resume);
         }
@@ -131,7 +135,7 @@ const Results = () => {
           <h3 style={{ color: 'var(--color-dark-brown)', borderBottom: '1px solid var(--color-light-beige)', paddingBottom: '0.5rem', marginBottom: '1rem' }}>
             What you did well:
           </h3>
-          
+
           {resume.strengths && resume.strengths.length > 0 ? (
             <ul className="bullet-list">
               {resume.strengths.map((str, idx) => (
@@ -149,7 +153,7 @@ const Results = () => {
           <h3 style={{ color: 'var(--color-dark-brown)', borderBottom: '1px solid var(--color-light-beige)', paddingBottom: '0.5rem', marginBottom: '1rem' }}>
             Areas of improvement:
           </h3>
-          
+
           {resume.weaknesses && resume.weaknesses.length > 0 ? (
             <ul className="bullet-list">
               {resume.weaknesses.map((weak, idx) => (
@@ -167,7 +171,7 @@ const Results = () => {
         <h3 style={{ color: 'var(--color-dark-brown)', borderBottom: '1px solid var(--color-light-beige)', paddingBottom: '0.5rem', marginBottom: '1.5rem' }}>
           Actionable Suggestions
         </h3>
-        
+
         {resume.suggestions && resume.suggestions.length > 0 ? (
           <ul className="bullet-list">
             {resume.suggestions.map((sug, idx) => (
@@ -191,7 +195,7 @@ const Results = () => {
         </div>
       )}
 
-      {/* Source Resume Content Accordion (optional, good to check) */}
+      {/* Source Resume Content Accordion */}
       <div className="card" style={{ marginTop: '2.5rem', padding: '1.5rem' }}>
         <details>
           <summary style={{ cursor: 'pointer', fontWeight: 600, color: 'var(--color-coffee-brown)' }}>
