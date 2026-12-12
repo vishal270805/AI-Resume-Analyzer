@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -70,7 +71,7 @@ Web Development`;
       };
 
       const res = await axios.post(
-        'http://localhost:5000/api/resumes/analyze',
+        `${import.meta.env.VITE_API_URL}/api/resumes/analyze`,
         { resumeText },
         config
       );
@@ -171,7 +172,7 @@ Web Development`;
               <p style={{ color: 'var(--color-coffee-brown)', fontSize: '0.85rem', marginBottom: '1.5rem' }}>
                 Only plain text (.txt) files are supported. Maximum file size: 2MB.
               </p>
-              
+
               <input
                 type="file"
                 accept=".txt"
