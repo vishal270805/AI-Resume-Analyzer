@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -8,7 +9,7 @@ const Dashboard = () => {
   const [resumes, setResumes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  
+
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   const token = localStorage.getItem('token');
 
@@ -17,7 +18,7 @@ const Dashboard = () => {
       try {
         setLoading(true);
         setError('');
-        
+
         const config = {
           headers: {
             Authorization: `Bearer ${token}`
@@ -25,13 +26,13 @@ const Dashboard = () => {
         };
 
         // Fetch stats
-        const statsRes = await axios.get('http://localhost:5000/api/profile/stats', config);
+        const statsRes = await axios.get(`${import.meta.env.VITE_API_URL}/api/profile/stats`, config);
         if (statsRes.data.success) {
           setStats(statsRes.data.stats);
         }
 
         // Fetch user resumes
-        const resumesRes = await axios.get('http://localhost:5000/api/resumes/my-resumes', config);
+        const resumesRes = await axios.get(`${import.meta.env.VITE_API_URL}/api/resumes/my-resumes`, config);
         if (resumesRes.data.success) {
           setResumes(resumesRes.data.resumes);
         }
@@ -89,7 +90,7 @@ const Dashboard = () => {
       {/* Recent Analyses List */}
       <div style={{ marginTop: '3rem' }}>
         <h2 style={{ marginBottom: '1.5rem' }}>Recent Analyses</h2>
-        
+
         {resumes.length === 0 ? (
           <div className="card" style={{ textAlign: 'center', padding: '3.5rem 2rem' }}>
             <div style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>📄</div>
@@ -152,7 +153,7 @@ const Dashboard = () => {
                       Score
                     </div>
                   </div>
-                  
+
                   <Link to={`/results/${resume._id}`} className="btn btn-secondary" style={{ padding: '0.6rem 1.2rem' }}>
                     View Results
                   </Link>
