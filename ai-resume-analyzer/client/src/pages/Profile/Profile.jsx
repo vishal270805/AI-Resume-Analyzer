@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -25,15 +26,18 @@ const Profile = () => {
       try {
         setLoading(true);
         setError('');
-        
+
         const config = {
           headers: {
             Authorization: `Bearer ${token}`
           }
         };
 
-        const res = await axios.get('http://localhost:5000/api/profile/stats', config);
-        
+        const res = await axios.get(
+          `${import.meta.env.VITE_API_URL}/api/profile/stats`,
+          config
+        );
+
         if (res.data.success) {
           const { name, email, createdAt, totalAnalyses, averageScore } = res.data.stats;
           setProfileData({ name, email, createdAt, totalAnalyses, averageScore });
@@ -80,7 +84,7 @@ const Profile = () => {
       };
 
       const res = await axios.put(
-        'http://localhost:5000/api/profile/update',
+        `${import.meta.env.VITE_API_URL}/api/profile/update`,
         { name: editName, email: editEmail },
         config
       );
@@ -92,7 +96,7 @@ const Profile = () => {
           name: res.data.user.name,
           email: res.data.user.email
         }));
-        
+
         // Sync user in localStorage
         localStorage.setItem('user', JSON.stringify({
           _id: res.data.user._id,
@@ -192,7 +196,7 @@ const Profile = () => {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', marginBottom: '2rem' }}>
               <div style={{ fontWeight: 600, color: 'var(--color-coffee-brown)' }}>Full Name:</div>
               <div>{profileData.name}</div>
-              
+
               <div style={{ fontWeight: 600, color: 'var(--color-coffee-brown)' }}>Email:</div>
               <div style={{ wordBreak: 'break-all' }}>{profileData.email}</div>
 
